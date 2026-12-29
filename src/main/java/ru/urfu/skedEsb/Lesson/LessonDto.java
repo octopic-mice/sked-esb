@@ -15,7 +15,7 @@ import java.util.UUID;
 @Getter
 @Setter
 @Builder
-public class Lesson {
+public class LessonDto {
 
     private UUID id;
 
@@ -36,12 +36,12 @@ public class Lesson {
     @JsonFormat(pattern = "yyyy-MM-dd")
     private LocalDate date;
 
-    @JsonFormat(pattern = "HH-mm")
+    @JsonFormat(pattern = "HH:mm")
     public LocalTime getStartTime() {
         return LessonTime.byNumber(lessonNumber).getStart();
     }
 
-    @JsonFormat(pattern = "HH-mm")
+    @JsonFormat(pattern = "HH:mm")
     public LocalTime getEndTime() {
         return LessonTime.byNumber(lessonNumber).getEnd();
     }

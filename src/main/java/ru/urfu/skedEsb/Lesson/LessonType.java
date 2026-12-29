@@ -1,7 +1,11 @@
 package ru.urfu.skedEsb.Lesson;
 
 import com.fasterxml.jackson.annotation.JsonValue;
+import lombok.Getter;
+import lombok.RequiredArgsConstructor;
 
+@Getter
+@RequiredArgsConstructor
 public enum LessonType {
 
     // Для повторяющихся кодов к имени константы добавлен id из справочника.
@@ -68,28 +72,12 @@ public enum LessonType {
     EVENT_OTHER_75(75, "EVENT_OTHER", "расчетная работа"),
     EVENT_OTHER_76(76, "EVENT_OTHER", "Итоговое тестирование");
 
-    private int id;
-    private String modeusTitle;
-    private String title;
-
-    LessonType(int id, String modeusTitle, String title) {
-        this.id = id;
-        this.modeusTitle = modeusTitle;
-        this.title = title;
-    }
-
-    public int getId() {
-        return id;
-    }
-
-    public String getModeusTitle() {
-        return modeusTitle;
-    }
-
+    private final int id;
+    private final String modeusTitle;
     @JsonValue
-    public String getTitle() {
-        return title;
-    }
+    private final String title;
+
+
 
     public static LessonType byId(int id) {
         for (LessonType type : values()) {

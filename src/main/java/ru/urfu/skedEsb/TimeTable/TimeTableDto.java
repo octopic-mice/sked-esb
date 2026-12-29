@@ -2,12 +2,13 @@ package ru.urfu.skedEsb.TimeTable;
 
 import lombok.Getter;
 import lombok.Setter;
-import ru.urfu.skedEsb.Lesson.Lesson;
+import ru.urfu.skedEsb.Lesson.LessonDto;
 
 import java.util.List;
 
 @Getter
 @Setter
 public class TimeTableDto {
-    List<Lesson> lessons;
+
+    List<LessonDto> lessons;
 }

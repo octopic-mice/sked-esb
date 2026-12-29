@@ -1,7 +1,8 @@
 package ru.urfu.skedEsb.TimeTable;
 
 import org.springframework.stereotype.Service;
-import ru.urfu.skedEsb.Lesson.Lesson;
+import ru.urfu.skedEsb.Exception.InvalidDateRangeException;
+import ru.urfu.skedEsb.Lesson.LessonDto;
 import ru.urfu.skedEsb.Lesson.LessonType;
 
 import java.time.LocalDate;
@@ -16,7 +17,7 @@ public class TimeTableService {
     private static final LocalDate MONDAY = LocalDate.of(2026, 12, 28);
     private static final LocalDate TUESDAY = LocalDate.of(2026, 12, 29);
 
-    private final List<Lesson> lessons = List.of(
+    private final List<LessonDto> lessonDtos = List.of(
             lesson(GROUP_ONE, MONDAY, 1, "Математический анализ",
                     LessonType.LECT, "А-201", "Иванова А. В."),
             lesson(GROUP_ONE, MONDAY, 2, "Программирование",
@@ -32,22 +33,25 @@ public class TimeTableService {
     );
 
     TimeTableDto getTimeTableByGroupIdAndDate(String groupId, LocalDate from, LocalDate to) {
+        if (from.isAfter(to)) {
+            throw new InvalidDateRangeException();
+        }
         TimeTableDto timetable = new TimeTableDto();
 
-        timetable.lessons = lessons.stream()
-                .filter(lesson -> lesson.getGroup().equals(groupId))
-                .filter(lesson -> !lesson.getDate().isBefore(from)
-                        && !lesson.getDate().isAfter(to))
+        timetable.lessons = lessonDtos.stream()
+                .filter(lessonDto -> lessonDto.getGroup().equals(groupId))
+                .filter(lessonDto -> !lessonDto.getDate().isBefore(from)
+                        && !lessonDto.getDate().isAfter(to))
                 .toList();
 
         return timetable;
     }
 
-    private static Lesson lesson(
+    private static LessonDto lesson(
             String groupId, LocalDate date, int number, String name,
             LessonType type, String location, String teacher, String... subgroups
     ) {
-        return Lesson.builder()
+        return LessonDto.builder()
                 .id(UUID.randomUUID())
                 .name(name)
                 .group(groupId)
